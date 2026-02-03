@@ -1,0 +1,17 @@
+# Chrome Extension
+*.crx
+*.pem
+.DS_Store
+
+# Icons (if you want to exclude them, uncomment below)
+# icons/
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

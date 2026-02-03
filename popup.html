@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Job Application Tracker</h1>
+    </header>
+
+    <div id="configWarning" class="warning" style="display: none;">
+      <p><strong>Configuration Required:</strong></p>
+      <p id="configWarningText"></p>
+    </div>
+
+    <div class="controls">
+      <div class="button-group">
+        <button id="connectGmailBtn" class="btn btn-primary">Connect Gmail</button>
+        <button id="connectOutlookBtn" class="btn btn-primary">Connect Outlook</button>
+      </div>
+      <div class="button-group">
+        <button id="syncBtn" class="btn btn-success">Sync</button>
+        <button id="exportBtn" class="btn btn-secondary">Export CSV</button>
+        <button id="clearBtn" class="btn btn-danger">Clear</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label for="statusFilter">Status:</label>
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Offer">Offer</option>
+          <option value="Ghosted">Ghosted</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="searchBox">Search:</label>
+        <input type="text" id="searchBox" placeholder="Company or role...">
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button id="syncBtn" class="btn btn-success">Sync</button>
+      <button id="openDashboardBtn" class="btn btn-primary">Open Dashboard</button>
+    </div>
+    
+    <div class="stats">
+      <span id="jobCount">0 jobs</span>
+      <span id="syncStatus" class="sync-status"></span>
+    </div>
+
+    <div class="table-container">
+      <table id="jobsTable">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+            <th>Source</th>
+            <th>Subject</th>
+            <th>Preview</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobsTableBody">
+          <tr>
+            <td colspan="9" class="empty-state">No jobs found. Click "Sync" to fetch emails.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
